@@ -26,7 +26,7 @@ export async function POST(req: Request) {
     async start(controller) {
       console.log("read stream");
       // Real SSE format: "data: <json>\n\n" per event
-      const send = (obj: unknown) =>
+      const send = (obj: unknown) => // send an event to the client 
         controller.enqueue(encoder.encode(`data: ${JSON.stringify(obj)}\n\n`));
 
       const MODELS = [
@@ -41,7 +41,7 @@ export async function POST(req: Request) {
         let lastError: unknown;
 
         outer: for (const model of MODELS) {
-          for (let attempt = 0; attempt < 3; attempt++) {
+          for (let attempt = 0; attempt < 3; attempt++) { //
             try {
               const response = await ai.models.generateContentStream({
                 model,

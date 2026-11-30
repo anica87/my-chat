@@ -35,7 +35,7 @@ export default function Home() {
   const [temperature, setTemperature] = useState(1);
   const abortRef = useRef<AbortController | null>(null);
 
-  const updateLast = (fn: (m: Message) => Message) =>
+  const updateLast = (fn: (m: Message) => Message) => // Update the last message in the list, e.g. to append text as it streams in.
     setMessages((prev) => {
       if (prev.length === 0) return prev;
       const copy = [...prev];
@@ -43,7 +43,9 @@ export default function Home() {
       return copy;
     });
 
-  function handleEvent(evt: any) {
+  type Event = { type: "text"; text: string } | { type: "usage"; promptTokens: number; outputTokens: number } | { type: "error"; message: string };
+
+  function handleEvent(evt: Event) {
     if (evt.type === "text") {
       updateLast((m) => ({ ...m, content: m.content + evt.text }));
     } else if (evt.type === "usage") {
