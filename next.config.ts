@@ -5,9 +5,9 @@ const nextConfig: NextConfig = {
   experimental: {
     agentFeedback: true,
   },
-  cacheComponents: true,
-  partialPrefetching: true,
-  turbopack: {
+  cacheComponents: true, // Cache components for better performance
+  partialPrefetching: true, // Prefetch only the necessary parts of the page
+  turbopack: { // Enable Turbopack for faster builds
     rules: {
       "*.css": {
         loaders: ["@tailwindcss/turbopack"],
